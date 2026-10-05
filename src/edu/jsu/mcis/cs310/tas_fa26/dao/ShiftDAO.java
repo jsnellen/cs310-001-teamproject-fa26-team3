@@ -16,9 +16,9 @@ import java.util.Map;
  * @author Thomas Jackson
  */
 public class ShiftDAO {
-    private static final String QUERY_FIND   = 
-            "SELECT * FROM shift WHERE id = ?";
+    private static final String QUERY_FIND   = "SELECT * FROM shift WHERE id = ?";
     
+   private static final String QUERY_FIND_BY_BADGE = "SELECT shiftid FROM employee WHERE badgeid = ?";
     private final DAOFactory daoFactory;
     
     ShiftDAO(DAOFactory daoFactory) {
@@ -38,15 +38,102 @@ public class ShiftDAO {
                 
                 ps = conn.prepareStatement(QUERY_FIND);
                 ps.setInt(1, id);
+                
+                boolean hasresults = ps.execute();
+                
+                if (hasresults) {
+                    rs = ps.getResultSet();
+                    
+                    while(rs.next()){
+                        Map<String, String> data = new HashMap<>();
+                        data.put("id", rs.getString("id"));
+                        data.put("description", rs.getString("description"));
+                        data.put("shiftstart", rs.getString("shiftstart"));
+                        data.put("shiftstop", rs.getString("shiftstop"));
+                        data.put("roundinterval", rs.getString("roundinterval"));
+                        data.put("graceperiod", rs.getString("graceperiod"));
+                        data.put("dockpenalty", rs.getString("dockpenalty"));
+                        data.put("lunchstart", rs.getString("lunchstart"));
+                        data.put("lunchstop", rs.getString("lunchstop"));
+                        data.put("lunchthreshold", rs.getString("lunchthreshold"));
+                        
+                        shift = new Shift(data);
+                    }
+                }
             }
         } catch (SQLException e) {
               throw new DAOException(e.getMessage());
+        } finally {
+            if (rs != null){
+                try{
+                    rs.close();
+                }catch (SQLException e) {
+                    throw new DAOException(e.getMessage());
+                }
+            }
+            
+            if (ps != null) {
+                try{
+                    ps.close();
+                    
+                } catch (SQLException e) {
+                    throw new DAOException(e.getMessage());
+                }
+            }
         }
         
         return shift;
     }
     
-    
+    public Shift find(Badge badge) {
+        Shift shift = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        
+        try{
+            Connection conn = daoFactory.getConnection();
+            
+            if (conn.isValid(0)) {
+                ps = conn.prepareStatement(QUERY_FIND_BY_BADGE);
+                ps.setString(1, badge.getId());
+                
+                boolean hasresults = ps.execute();
+                
+                if(hasresults) {
+                    rs = ps.getResultSet();
+                    
+                    while (rs.next()) {
+                        int shiftid = rs.getInt("shiftid");
+                        
+                        if(!rs.wasNull()){
+                            shift = find(shiftid);
+                        }
+                    }
+                }
+            }
+        } catch (SQLException e){
+            throw new DAOException(e.getMessage());        
+        } finally {
+            if (rs != null) {
+                try {
+                    rs.close();
+                } catch (SQLException e) {
+                    throw new DAOException(e.getMessage());                
+                }
+            }
+            
+            if (ps != null) {
+                try {
+                    ps.close();
+                } catch (SQLException e ) {
+                    throw new DAOException(e.getMessage());
+                }
+            }
+        }
+        
+        return shift;
+    }
+            
 }
     
 

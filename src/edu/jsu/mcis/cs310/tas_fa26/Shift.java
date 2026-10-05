@@ -39,7 +39,7 @@ public class Shift {
         
         this.shiftstart = LocalTime.parse(data.get("shiftstart"));
         this.shiftstop = LocalTime.parse(data.get("shiftstop"));
-        this.lunchstart = LocalTime.parse(data.get("shiftstop)"));
+        this.lunchstart = LocalTime.parse(data.get("lunchstart"));
         this.lunchstop = LocalTime.parse(data.get("lunchstop"));
         
         this.shiftduration = (int) ChronoUnit.MINUTES.between(shiftstart, shiftstop);
