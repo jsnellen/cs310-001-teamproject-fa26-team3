@@ -2,7 +2,7 @@ package edu.jsu.mcis.cs310.tas_fa26.dao;
 
 import edu.jsu.mcis.cs310.tas_fa26.Badge;
 import java.sql.*;
-
+/* DJ */
 public class BadgeDAO {
 
     private static final String QUERY_FIND = "SELECT * FROM badge WHERE id = ?";
