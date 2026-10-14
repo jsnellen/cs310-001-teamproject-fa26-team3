@@ -27,6 +27,11 @@ public class PunchDAO {
         this.daoFactory = daoFactory;
     }
     
+    public Punch create(Punch punch){
+         // Code here
+        return punch;
+    }
+    
     public Punch find(int id){
         Punch punch = null;
         PreparedStatement ps = null;
