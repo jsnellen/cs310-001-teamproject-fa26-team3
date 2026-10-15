@@ -4,6 +4,7 @@
  */
 package edu.jsu.mcis.cs310.tas_fa26;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -13,9 +14,9 @@ public class Employee {
     private int id;
     private String firstname, middlename, lastname;
     private LocalDateTime active; // for the start date
-    private Badge badgeid;
-    private Department departmentid;
-    private Shift shiftid;
+    private Badge badge;
+    private Department department;
+    private Shift shift;
     private EmployeeType employeetype;
     
     
@@ -28,16 +29,16 @@ public class Employee {
         this.lastname = lastname;
         this.middlename = middlename;
         this.active = active;
-        this.badgeid = badgeid;
-        this.departmentid = departmentid;
-        this.shiftid = shiftid; 
+        this.badge = badge;
+        this.department = department;
+        this.shift = shift; 
         this.employeetype = employeetype;
     }
     
     public int getid(){
         return id;
     }
-    public String getFirtsname(){
+    public String getFirstname(){
         return firstname;
     }
     public String getMiddlename(){
@@ -49,19 +50,35 @@ public class Employee {
     public LocalDateTime getActive(){
         return active;
     }
-    public Badge getBadgeID(){
-        return badgeid;
+    public Badge getBadge(){
+        return badge;
     }
-    public Department getDepartmentID(){
-        return departmentid;
+    public Department getDepartment(){
+        return department;
     }
-    public Shift getShiftID(){
-        return shiftid;
+    public Shift getShift(){
+        return shift;
     }
     public EmployeeType getEmployeeType(){
         return employeetype;
     }
     
+    
+    // Resembles this 
+    // assertEquals("ID #14: Donaldson, Kathleen C (#229324A4), 
+    //Type: Full-Time, Department: Press, Active: 02/02/2017", e1.toString());
+    @Override 
+    public String toString(){
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        
+        String activeDate = active.format(format);
+    
+            
+        
+        return  "ID #" + id + ": " + badge.getDescription()
+                + "(#" + badge.getId() + ")," + "Type: " + employeetype + ", Department: "
+                + department + ", Active: " + activeDate;
+    }
        
     
     
