@@ -1,6 +1,7 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
+import edu.jsu.mcis.cs310.tas_fa26.dao.DepartmentDAO;
 import org.junit.*;
 import static org.junit.Assert.*;
 
@@ -57,6 +58,35 @@ public class DepartmentFindTest {
         /* Compare to Expected Values */
         
         assertEquals("#8 (Shipping), Terminal ID: 107", d3.toString());
+
+    }
+    
+    @Test
+    public void testFindDepartment4() {
+
+        DepartmentDAO departmentDAO = daoFactory.getDepartmentDAO();
+
+        /* Retrieve Department from Database */
+        
+        Department d4 = departmentDAO.find(7);
+
+        /* Compare to Expected Values */
+        
+        assertEquals("#7 (Pressroom), Terminal ID: 105", d4.toString());
+    }
+    
+    @Test
+    public void testFindDepartmentInvalid() {
+
+        DepartmentDAO departmentDAO = daoFactory.getDepartmentDAO();
+
+        /* Retrieve Department from Database */
+        
+        Department dInv = departmentDAO.find(8);
+
+        /* Compare to Expected Values */
+        
+        assertNull(dInv);
 
     }
 
