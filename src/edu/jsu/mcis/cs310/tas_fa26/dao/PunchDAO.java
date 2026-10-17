@@ -21,13 +21,15 @@ public class PunchDAO {
     private final DAOFactory daoFactory;
     
     private static final String QUERY_FIND = "SELECT * FROM event WHERE id = ?";
-   
+    
+    private static final String QUERY_CREATE = "INSERT INTO event (terminalid, badgeid, timestamp, eventtypeid) VALUES (?, ?, ?, ?)";
+    
     
     PunchDAO(DAOFactory daoFactory){
         this.daoFactory = daoFactory;
     }
     
-    public Punch create(Punch punch){
+    public int create(Punch punch){
          // Code here
         return punch;
     }

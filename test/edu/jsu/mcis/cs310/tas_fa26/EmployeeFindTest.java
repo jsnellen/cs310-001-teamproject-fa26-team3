@@ -80,4 +80,16 @@ public class EmployeeFindTest {
 
     }
     
+    //Thomas Jackson test
+    @Test
+    public void testFindEmployee5() {
+            EmployeeDAO employeeDAO = daoFactory.getEmployeeDAO();
+            
+            
+            
+            Employee e5 = employeeDAO.find(111);
+            
+            assertEquals("ID #111: Ellis, Misty F (#D4A2072B), Type: Temporary / Part-Time, Department: Assembly, Active: 10/11/2015", e5.toString());
+    }
+    
 }

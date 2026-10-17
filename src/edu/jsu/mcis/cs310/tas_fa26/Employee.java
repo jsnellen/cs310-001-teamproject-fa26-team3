@@ -29,9 +29,9 @@ public class Employee {
         this.lastname = lastname;
         this.middlename = middlename;
         this.active = active;
-        this.badge = badge;
-        this.department = department;
-        this.shift = shift; 
+        this.badge = badgeid;
+        this.department = departmentid;
+        this.shift = shiftid; 
         this.employeetype = employeetype;
     }
     
