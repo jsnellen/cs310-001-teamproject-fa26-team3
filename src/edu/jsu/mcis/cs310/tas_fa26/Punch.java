@@ -88,7 +88,7 @@ public class Punch {
     
     
     public String printAdjusted(){
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("EEE MM/DD/YYYY HH:MM:SS");
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("EEE MM/dd/yyyy HH:mm:ss");
         
         
         return "#" + badge.getId()+ " " + punchtype + ": "
