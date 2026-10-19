@@ -45,7 +45,7 @@ public class EmployeeDAO {
             Connection conn = daoFactory.getConnection();
             
             if (conn.isValid(0)) {
-                ps = conn.prepareStatement(QUERY_FIND);
+                ps = conn.prepareStatement(QUERY_FIND_BY_BADGE);
                 ps.setString(1, badge.getId());
                 
                 boolean hasresults = ps.execute();
@@ -53,7 +53,7 @@ public class EmployeeDAO {
                 if (hasresults) {
                     rs = ps.getResultSet();
                     
-                    while (rs.next()) {
+                    if (rs.next()) {
                         
                         int employeeId = rs.getInt("id");
                         
@@ -89,10 +89,8 @@ public class EmployeeDAO {
         Employee employee = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
+       
         
-        Department department = null; 
-        employee = new Employee (employeeId, firstname, lastname, middlename,
-                active, badge, department, shift, employeeType);
         
         
         try {
@@ -109,13 +107,13 @@ public class EmployeeDAO {
                     
                     while (rs.next()) {
                         
-                        int employeeid = rs.getInt("id");
+                        int employeeId = rs.getInt("id");
                         String firstname = rs.getString("firstname");
                         String lastname = rs.getString("lastname");
                         String middlename = rs.getString ("middlename");
                         String badge = rs.getString("badgeid");
                         
-                        int department = rs.getInt("departmentid");
+                        int departmentid = rs.getInt("departmentid");
                         int shift = rs.getInt("shiftid");
                         int employeeType = rs.getInt("employeetypeid");
                         
@@ -125,9 +123,14 @@ public class EmployeeDAO {
                         
                         Badge badgeid = daoFactory.getBadgeDAO().find(badge);
                         
+                        Department department = daoFactory.getDepartmentDAO().find(departmentid);
+                        
                         Shift shiftid = daoFactory.getShiftDAO().find(shift);
                         
                         EmployeeType employeeTypeId = (employeeType == 0) ? EmployeeType.PART_TIME : EmployeeType.FULL_TIME;
+                        
+                        employee = new Employee (employeeId,firstname, lastname, middlename,
+                        active, badgeid, department, shiftid, employeeTypeId);
                     }
                 }
             }

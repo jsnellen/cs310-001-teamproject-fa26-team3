@@ -8,6 +8,9 @@ import edu.jsu.mcis.cs310.tas_fa26.Badge;
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
 import edu.jsu.mcis.cs310.tas_fa26.EventType;
 import java.sql.Timestamp;
+import java.sql.Statement;
+import edu.jsu.mcis.cs310.tas_fa26.Employee;
+import edu.jsu.mcis.cs310.tas_fa26.Department;
 
 import java.sql.*;
 
@@ -30,7 +33,37 @@ public class PunchDAO {
     }
     
     public int create(Punch punch){
-         // Code here
+        //get terminal id from punch 
+        
+        int terminalId = punch.getTerminalId();
+        boolean passed = false;
+        
+        if (terminalId == 0) {
+            passed = true;
+        } else {
+            Employee employee = daoFactory.getEmployeeDAO().find(punch.getBadge());
+            
+            if (employee != null && employee.getDepartment() != null 
+                && employee.getDepartment().getTerminalId() == terminalId){
+                    passed = true;
+                
+            }
+       
+        }
+        
+        if (!passed) {
+            return 0;
+        }
+            
+        
+        //if id is 0, allow admin override
+        // if not find employee with punch badge
+        // get employees department
+        // compare terminal id to the punches terminal id 
+        // if unathorized return 0 
+        
+        
+       
         return punch;
     }
     

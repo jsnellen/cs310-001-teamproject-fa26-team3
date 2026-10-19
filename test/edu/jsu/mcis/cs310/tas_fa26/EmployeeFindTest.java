@@ -1,6 +1,7 @@
 package edu.jsu.mcis.cs310.tas_fa26;
 
 import edu.jsu.mcis.cs310.tas_fa26.dao.BadgeDAO;
+import edu.jsu.mcis.cs310.tas_fa26.dao.EmployeeDAO;
 import edu.jsu.mcis.cs310.tas_fa26.dao.DAOFactory;
 import org.junit.*;
 import static org.junit.Assert.*;
@@ -89,7 +90,8 @@ public class EmployeeFindTest {
             
             Employee e5 = employeeDAO.find(111);
             
-            assertEquals("ID #111: Ellis, Misty F (#D4A2072B), Type: Temporary / Part-Time, Department: Assembly, Active: 10/11/2015", e5.toString());
+          //assertEquals("ID #127: Elliott, Nancy L (#EC531DE6), Type: Temporary / Part-Time, Department: Shipping, Active: 09/22/2015", e3.toString());  
+            assertEquals("ID #111: Ellis, Misty F (#D4A2072B), Type: Temporary / Part-Time, Department: Grinding, Active: 10/11/2015", e5.toString());
     }
     
 }

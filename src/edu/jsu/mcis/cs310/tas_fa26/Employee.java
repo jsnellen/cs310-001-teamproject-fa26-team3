@@ -76,8 +76,8 @@ public class Employee {
             
         
         return  "ID #" + id + ": " + badge.getDescription()
-                + "(#" + badge.getId() + ")," + "Type: " + employeetype + ", Department: "
-                + department + ", Active: " + activeDate;
+                + " (#" + badge.getId() + "), Type: " + employeetype + ", Department: "
+                + department.getDescription() + ", Active: " + activeDate;
     }
        
     
