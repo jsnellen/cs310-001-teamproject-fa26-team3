@@ -12,6 +12,7 @@ import java.sql.Statement;
 import edu.jsu.mcis.cs310.tas_fa26.Employee;
 import edu.jsu.mcis.cs310.tas_fa26.Department;
 import java.sql.*;
+import java.time.LocalDateTime;
 
 
 /**
@@ -33,7 +34,7 @@ public class PunchDAO {
     
     public int create(Punch punch){
         
-        int terminalId = punch.getTerminalId();
+        int terminalId = punch.getTerminalid();
         boolean passed = false;
         
         
@@ -49,7 +50,7 @@ public class PunchDAO {
                 
             }
         }
-        
+   
         if (!passed) {
             return 0;
         }
@@ -68,23 +69,23 @@ public class PunchDAO {
                 
                 ps = conn.prepareStatement(QUERY_CREATE, Statement.RETURN_GENERATED_KEYS);
                 
-                    int createPunch = ps.executeUpdate();
+                   
                     int eventTypeId;
                     
-                    if(punch.getPunchType() == EventType.CLOCK_OUT) {
+                    if(punch.getPunchtype() == EventType.CLOCK_OUT) {
                         eventTypeId = 0;
-                    } else if (punch.getPunchType() == EventType.CLOCK_IN) {
+                    } else if (punch.getPunchtype() == EventType.CLOCK_IN) {
                         eventTypeId = 1;
                     } else {
                         eventTypeId = 2;
                     }
                     
-                    ps.setInt(1, punch.getTerminalId());
+                    ps.setInt(1, punch.getTerminalid());
                     ps.setString(2, punch.getBadge().getId());
-                    ps.setTimestamp(3, Timestamp.valueOf(punch.getOriginalTimeStamp()));
+                    ps.setTimestamp(3, Timestamp.valueOf(punch.getOriginaltimestamp()));
                     ps.setInt(4, eventTypeId );
                    
-                    
+                    int createPunch = ps.executeUpdate();
                     
                     
                     if(createPunch == 1){
@@ -99,6 +100,7 @@ public class PunchDAO {
                     return 0; 
             }
         } catch (SQLException e) { // I work on adjust 
+           
             return 0;
         } finally {
             if (keys != null) {

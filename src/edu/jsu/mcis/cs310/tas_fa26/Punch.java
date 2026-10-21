@@ -38,7 +38,7 @@ public class Punch {
         this.id = 0;
         this.terminalid = terminalid;
         this.badge = badge;
-        this.originaltimestamp = LocalDateTime.now();
+        this.originaltimestamp = LocalDateTime.now().withNano(0);
         this.punchtype = punchtype;
         
         this.adjustedtimestamp = null;
@@ -49,20 +49,20 @@ public class Punch {
     public int getid() {
         return id;
     }
-    public int getTerminalId(){
+    public int getTerminalid(){
         return terminalid;
     }
     public Badge getBadge(){
         return badge;
     }
-    public LocalDateTime getOriginalTimeStamp(){
+    public LocalDateTime getOriginaltimestamp(){
         return originaltimestamp;
     }
     
     public LocalDateTime getAdjustedTimeStamp(){
         return adjustedtimestamp;
     }
-    public EventType getPunchType() {
+    public EventType getPunchtype() {
         return punchtype;
     }
     public PunchAdjustmentType getAdjustedmentType(){
