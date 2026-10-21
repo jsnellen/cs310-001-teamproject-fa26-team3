@@ -7,11 +7,10 @@ package edu.jsu.mcis.cs310.tas_fa26.dao;
 import edu.jsu.mcis.cs310.tas_fa26.Badge;
 import edu.jsu.mcis.cs310.tas_fa26.Punch;
 import edu.jsu.mcis.cs310.tas_fa26.EventType;
-import java.sql.Timestamp;
+
 import java.sql.Statement;
 import edu.jsu.mcis.cs310.tas_fa26.Employee;
 import edu.jsu.mcis.cs310.tas_fa26.Department;
-
 import java.sql.*;
 
 
@@ -33,10 +32,11 @@ public class PunchDAO {
     }
     
     public int create(Punch punch){
-        //get terminal id from punch 
         
         int terminalId = punch.getTerminalId();
         boolean passed = false;
+        
+        
         
         if (terminalId == 0) {
             passed = true;
@@ -48,23 +48,76 @@ public class PunchDAO {
                     passed = true;
                 
             }
-       
         }
         
         if (!passed) {
             return 0;
         }
+        
+        
+        PreparedStatement ps = null; 
+        ResultSet keys = null;
+        
+        
+        
+        try {
             
-        
-        //if id is 0, allow admin override
-        // if not find employee with punch badge
-        // get employees department
-        // compare terminal id to the punches terminal id 
-        // if unathorized return 0 
-        
-        
-       
-        return punch;
+            Connection conn = daoFactory.getConnection();
+            
+            if (conn.isValid(0)) {
+                
+                ps = conn.prepareStatement(QUERY_CREATE, Statement.RETURN_GENERATED_KEYS);
+                
+                    int createPunch = ps.executeUpdate();
+                    int eventTypeId;
+                    
+                    if(punch.getPunchType() == EventType.CLOCK_OUT) {
+                        eventTypeId = 0;
+                    } else if (punch.getPunchType() == EventType.CLOCK_IN) {
+                        eventTypeId = 1;
+                    } else {
+                        eventTypeId = 2;
+                    }
+                    
+                    ps.setInt(1, punch.getTerminalId());
+                    ps.setString(2, punch.getBadge().getId());
+                    ps.setTimestamp(3, Timestamp.valueOf(punch.getOriginalTimeStamp()));
+                    ps.setInt(4, eventTypeId );
+                   
+                    
+                    
+                    
+                    if(createPunch == 1){
+                       keys = ps.getGeneratedKeys();
+                        
+                        if(keys.next()){
+                            int punchId = keys.getInt(1);
+                            return punchId;
+                        }
+                        return 0;
+                    }  
+                    return 0; 
+            }
+        } catch (SQLException e) { // I work on adjust 
+            return 0;
+        } finally {
+            if (keys != null) {
+                try{
+                    keys.close();
+                }catch (SQLException e) {
+                    throw new DAOException(e.getMessage());
+                }
+            }
+            
+            if (ps != null) {
+                try {
+                    ps.close();
+                } catch (SQLException e){
+                    throw new DAOException(e.getMessage());
+                }
+            }
+        }
+        return 0;
     }
     
     public Punch find(int id){
